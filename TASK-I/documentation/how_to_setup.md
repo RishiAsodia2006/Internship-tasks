@@ -1,8 +1,6 @@
 # How to Set Up and Use Your Own Data
 
 **Author:** Rishi Asodia  
-**Date:** 23 December 2026  
-**Project:** End-to-End Business Intelligence Solution – FinTech  
 **Related documents:** `dataset_documentation.md`, `data_cleaning_log.md`, `star_schema.md`, `kpi_definitions.md`
 
 This guide is for anyone who wants to run this project with their own loan data. Name two CSV files correctly, put them in one folder, run the steps below, and the Power BI dashboard shows your numbers.

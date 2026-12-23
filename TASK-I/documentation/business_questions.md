@@ -1,10 +1,7 @@
 # Business Questions
 
-**Project:** End-to-End Business Intelligence Solution – FinTech  
-**Organisation:** MaMo TechnoLabs  
-**Author:** Rishi Asodia  
-**Date:** 18 December 2026  
-**Status:** Draft; validate against the data before finalizing  
+**Project:** End-to-End Business Intelligence Solution – FinTech    
+**Author:** Rishi Asodia    
 **Related documents:** `business_understanding.md`, `problem_statement.md`, `kpi_definitions.md`, `dataset_documentation.md`
 
 ## 1. How to use this document

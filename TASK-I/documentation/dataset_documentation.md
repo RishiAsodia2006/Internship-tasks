@@ -1,10 +1,7 @@
 # Dataset Documentation
 
 **Project:** End-to-End Business Intelligence Solution – FinTech  
-**Organisation:** MaMo TechnoLabs  
 **Author:** Rishi Asodia  
-**Date:** 22 December 2026  
-**Status:** Draft; update after mentor review
 
 ## 1. What this file covers
 

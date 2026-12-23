@@ -1,10 +1,7 @@
 # Business Understanding
 
 **Project:** End-to-End Business Intelligence Solution – FinTech  
-**Organisation:** MaMo TechnoLabs  
 **Author:** Rishi Asodia  
-**Date:** 18 December 2026  
-**Status:** Draft for mentor review  
 **Related documents:** `problem_statement.md`, `business_questions.md`, `kpi_definitions.md`, `dataset_documentation.md`
 
 ## 1. Business context

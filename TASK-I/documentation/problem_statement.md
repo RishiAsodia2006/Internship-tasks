@@ -1,10 +1,7 @@
 # Problem Statement
 
-**Project:** End-to-End Business Intelligence Solution – FinTech  
-**Organisation:** MaMo TechnoLabs  
+**Project:** End-to-End Business Intelligence Solution – FinTech   
 **Author:** Rishi Asodia  
-**Date:** 18 December 2026  
-**Status:** Draft for mentor review  
 **Related documents:** `business_understanding.md`, `business_questions.md`, `kpi_definitions.md`, `dataset_documentation.md`
 
 ## 1. Background

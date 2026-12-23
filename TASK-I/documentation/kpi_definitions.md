@@ -1,10 +1,7 @@
 # KPI Definitions
 
 **Project:** End-to-End Business Intelligence Solution – FinTech  
-**Organisation:** MaMo TechnoLabs  
 **Author:** Rishi Asodia  
-**Date:** 18 December 2026  
-**Status:** Draft; formulas to be checked against the data  
 **Related documents:** `business_questions.md`, `business_understanding.md`, `dataset_documentation.md`
 
 ## 1. Conventions

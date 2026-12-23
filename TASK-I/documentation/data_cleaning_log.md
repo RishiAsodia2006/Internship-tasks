@@ -1,10 +1,7 @@
 # Data Cleaning Log
 
-**Project:** End-to-End Business Intelligence Solution – FinTech  
-**Organisation:** MaMo TechnoLabs  
+**Project:** End-to-End Business Intelligence Solution – FinTech   
 **Author:** Rishi Asodia  
-**Date:** 22 December 2026  
-**Stage:** Week 2 – data collection and cleaning pipeline  
 **Notebook:** `notebook/data_cleaning.ipynb`  
 **Output:** `data/processed/loans_clean.csv`  
 **Related documents:** `dataset_documentation.md`, `business_questions.md`, `kpi_definitions.md`

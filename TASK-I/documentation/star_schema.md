@@ -1,8 +1,6 @@
 # Star Schema Design
 
-**Author:** Rishi Asodia  
-**Date:** 22 December 2026  
-**Project:** End-to-End Business Intelligence Solution – FinTech  
+**Author:** Rishi Asodia   
 **Related documents:** `dataset_documentation.md`, `data_cleaning_log.md`, `kpi_definitions.md`, `business_questions.md`
 
 ## 1. Purpose and scope
