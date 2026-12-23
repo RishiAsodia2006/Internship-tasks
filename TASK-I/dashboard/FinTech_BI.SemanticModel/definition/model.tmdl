@@ -1,0 +1,22 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["v_kpi_summary","v_kpi_by_fy","v_kpi_by_industry","v_kpi_by_state","v_kpi_by_business_age","v_kpi_by_business_type","v_kpi_by_term_band"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table v_kpi_summary
+ref table v_kpi_by_fy
+ref table v_kpi_by_industry
+ref table v_kpi_by_state
+ref table v_kpi_by_business_age
+ref table v_kpi_by_business_type
+ref table v_kpi_by_term_band
+

@@ -1,0 +1,68 @@
+table v_kpi_by_term_band
+	lineageTag: 6a79671c-8150-436d-947a-70005396be68
+
+	measure 'Total loans (Term)' = SUM(v_kpi_by_term_band[total_loans])
+		formatString: #,0
+		lineageTag: 137d426c-e90a-4a8d-87c5-37b4c3fee657
+
+	measure 'Resolved loans (Term)' = SUM(v_kpi_by_term_band[resolved_loans])
+		formatString: #,0
+		lineageTag: 6a408da6-c809-4021-83dc-e5755f6797f3
+
+	measure 'Charged-off loans (Term)' = SUM(v_kpi_by_term_band[total_chgoff])
+		formatString: #,0
+		lineageTag: 19c3cb16-fb94-4ca9-abd2-0e9db1fb34e8
+
+	measure 'Charge-off rate (Term)' = DIVIDE(100 * SUM(v_kpi_by_term_band[total_chgoff]), SUM(v_kpi_by_term_band[resolved_loans]))
+		formatString: 0.00"%"
+		lineageTag: c32b7ee0-be61-40b1-8601-2cd0e9ac2419
+
+	measure 'Charge-off rate with n (Term)' = DIVIDE(100 * SUM(v_kpi_by_term_band[total_chgoff]), SUM(v_kpi_by_term_band[resolved_loans]))
+		lineageTag: b6f08c57-6ac6-4612-ad83-633b938e9e29
+
+	column term_band
+		dataType: string
+		lineageTag: 9746d100-db54-4766-9aea-087010ba7cd3
+		summarizeBy: none
+		sourceColumn: term_band
+		sortByColumn: avg_term_months
+
+	column avg_term_months
+		dataType: double
+		lineageTag: 31c5f770-cfc8-4cb0-8b63-063b0b0127ba
+		summarizeBy: none
+		sourceColumn: avg_term_months
+
+	column total_loans
+		dataType: int64
+		lineageTag: a45ba29c-7419-4629-9b4b-1e5f8b1d5afa
+		summarizeBy: none
+		sourceColumn: total_loans
+
+	column resolved_loans
+		dataType: int64
+		lineageTag: 520e79dc-3e6d-492d-9910-b7c2926099f5
+		summarizeBy: none
+		sourceColumn: resolved_loans
+
+	column total_chgoff
+		dataType: int64
+		lineageTag: 8b38275b-607f-424f-b75c-c9b38e8cc636
+		summarizeBy: none
+		sourceColumn: total_chgoff
+
+	column charge_off_rate_count_pct
+		dataType: double
+		lineageTag: ed86d761-639e-418d-8739-fc16ad4be4ad
+		summarizeBy: none
+		sourceColumn: charge_off_rate_count_pct
+
+	partition v_kpi_by_term_band = m
+		mode: import
+		source =
+				let
+					Source = PostgreSQL.Database("localhost", "task_i_bi"),
+					View = Source{[Schema="analytics", Item="v_kpi_by_term_band"]}[Data]
+				in
+					View
+

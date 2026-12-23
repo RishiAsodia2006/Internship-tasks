@@ -1,0 +1,2 @@
+roc_auc,train_loans,test_loans,train_chargeoffs,test_chargeoffs,features,roc_auc_no_term,whole_year_terms_pif,whole_year_terms_chgoff
+0.8428315611575489,356637,75345,26944,7610,44,0.6863878935330707,0.8635853538250954,0.10867048677432424

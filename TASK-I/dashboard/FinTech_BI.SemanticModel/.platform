@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "FinTech_BI"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "699614f7-cb83-40db-bb9a-498bd335656d"
+  }
+}

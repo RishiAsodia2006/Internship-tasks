@@ -1,0 +1,152 @@
+table v_kpi_summary
+	lineageTag: d890cee9-ffa3-4484-8be3-0e2594db80b8
+
+	measure 'Total loans (Sum)' = SUM(v_kpi_summary[total_loans])
+		formatString: #,0
+		lineageTag: a3fd8c03-6edf-4e6e-8907-f03d93a8f9c8
+
+	measure 'Resolved loans (Sum)' = SUM(v_kpi_summary[resolved_loans])
+		formatString: #,0
+		lineageTag: a1e428e8-47a8-43a2-922f-4968c20c50f0
+
+	measure 'Charged-off loans (Sum)' = SUM(v_kpi_summary[total_chgoff])
+		formatString: #,0
+		lineageTag: 541ed943-a4da-452e-92a6-9ef306f5cffb
+
+	measure 'Charge-off rate (Sum)' = DIVIDE(100 * SUM(v_kpi_summary[total_chgoff]), SUM(v_kpi_summary[resolved_loans]))
+		formatString: 0.00"%"
+		lineageTag: ae099e3e-b802-456f-ba8c-f667202fee2f
+
+	measure 'Charge-off rate with n (Sum)' = DIVIDE(100 * SUM(v_kpi_summary[total_chgoff]), SUM(v_kpi_summary[resolved_loans]))
+		lineageTag: b083681e-51fd-4d85-aef4-47b3c87a326a
+
+	measure 'Approved amount (Sum)' = SUM(v_kpi_summary[total_approved_amount])
+		formatString: \$#,0,,,.0"bn"
+		lineageTag: 809f1734-bba3-41a5-aa06-be85db853347
+
+	measure 'Paid-in-full loans (Sum)' = SUM(v_kpi_summary[total_pif])
+		formatString: #,0
+		lineageTag: a35a39e0-1fc1-4d79-85c7-542740f366fa
+
+	measure 'Resolved share (Sum)' = DIVIDE(100 * SUM(v_kpi_summary[resolved_loans]), SUM(v_kpi_summary[total_loans]))
+		formatString: 0.00"%"
+		lineageTag: 7d9fb19a-ed89-4e36-a092-94e0475cc93e
+
+	measure 'Average loan (Sum)' = SUM(v_kpi_summary[average_loan_amount])
+		formatString: \$#,0
+		lineageTag: 878a90aa-396f-458d-a241-ed2ff1f93d99
+
+	measure 'Charged-off amount (Sum)' = SUM(v_kpi_summary[total_charge_off_amount])
+		formatString: \$#,0,,,.00"bn"
+		lineageTag: ccca941f-7c9a-4c39-8107-a778f29fc00d
+
+	measure 'Charge-off rate by amount (Sum)' = SUM(v_kpi_summary[charge_off_rate_amount_pct])
+		formatString: 0.00"%"
+		lineageTag: ca09547e-1ec2-42fa-9ae3-c4fe8003ccc4
+
+	measure 'Paid-in-full rate (Sum)' = SUM(v_kpi_summary[pif_rate_count_pct])
+		formatString: 0.00"%"
+		lineageTag: 90bf061b-4e88-4da6-8581-073dd79a5f41
+
+	measure 'n resolved' = "n = " & FORMAT(SUM(v_kpi_summary[resolved_loans]), "#,0") & " resolved loans"
+		lineageTag: 041b42c5-d056-4698-b0ec-7e4512c1c0cc
+
+	measure 'n total' = "n = " & FORMAT(SUM(v_kpi_summary[total_loans]), "#,0") & " total loans"
+		lineageTag: 98bd76df-aa35-488c-a82a-aa02a7a46725
+
+	column total_loans
+		dataType: int64
+		lineageTag: 6871d7c6-83a3-4ec1-8ffd-775c1498f6b2
+		summarizeBy: none
+		sourceColumn: total_loans
+
+	column total_approved_amount
+		dataType: double
+		lineageTag: 77bfd1c3-f6d8-469b-8b3a-053eebd5f054
+		summarizeBy: none
+		sourceColumn: total_approved_amount
+
+	column average_loan_amount
+		dataType: double
+		lineageTag: 6dbed1a0-d91b-431a-a994-74c32ad5718f
+		summarizeBy: none
+		sourceColumn: average_loan_amount
+
+	column total_pif
+		dataType: int64
+		lineageTag: 999a4408-92a2-48ad-91c8-9cf8a2abd793
+		summarizeBy: none
+		sourceColumn: total_pif
+
+	column total_chgoff
+		dataType: int64
+		lineageTag: d8d42690-74d7-4459-9f75-123e9a2e5f62
+		summarizeBy: none
+		sourceColumn: total_chgoff
+
+	column resolved_loans
+		dataType: int64
+		lineageTag: 1f425f26-5e0c-44ff-acd2-89ad082a8fc6
+		summarizeBy: none
+		sourceColumn: resolved_loans
+
+	column charge_off_rate_count_pct
+		dataType: double
+		lineageTag: a2b71ec5-cd15-43a8-9df4-a9c7e920fa08
+		summarizeBy: none
+		sourceColumn: charge_off_rate_count_pct
+
+	column pif_rate_count_pct
+		dataType: double
+		lineageTag: 0e987c51-d63c-4f45-8284-736b601ae8eb
+		summarizeBy: none
+		sourceColumn: pif_rate_count_pct
+
+	column resolved_share_pct
+		dataType: double
+		lineageTag: e74408a9-550d-4992-aaca-746f635c305a
+		summarizeBy: none
+		sourceColumn: resolved_share_pct
+
+	column total_charge_off_amount
+		dataType: double
+		lineageTag: 3e3eb6a8-d2bb-479f-8a96-edc739d559e5
+		summarizeBy: none
+		sourceColumn: total_charge_off_amount
+
+	column charge_off_rate_amount_pct
+		dataType: double
+		lineageTag: 23a17c8e-adcc-4307-98cf-ef3d407b0d56
+		summarizeBy: none
+		sourceColumn: charge_off_rate_amount_pct
+
+	column average_loan_term
+		dataType: double
+		lineageTag: 9923f6ac-10fb-436e-b2b1-e2fcbf88d274
+		summarizeBy: none
+		sourceColumn: average_loan_term
+
+	column jobs_supported
+		dataType: int64
+		formatString: 0
+		lineageTag: bfa2f0c4-dade-4a07-8e76-2eacd9b3f075
+		summarizeBy: sum
+		sourceColumn: jobs_supported
+
+		annotation SummarizationSetBy = Automatic
+
+	column guaranteed_share_pct
+		dataType: double
+		lineageTag: d4fb68cf-4b2f-48d3-9b75-d0b91fb4071a
+		summarizeBy: none
+		sourceColumn: guaranteed_share_pct
+
+	partition v_kpi_summary = m
+		mode: import
+		source =
+				let
+					Source = PostgreSQL.Database("localhost", "task_i_bi"),
+					View = Source{[Schema="analytics", Item="v_kpi_summary"]}[Data]
+				in
+					View
+

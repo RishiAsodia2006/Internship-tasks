@@ -1,0 +1,81 @@
+table v_kpi_by_state
+	lineageTag: c520ff8a-3710-4990-bc99-866afb879d23
+
+	measure 'Total loans (State)' = SUM(v_kpi_by_state[total_loans])
+		formatString: #,0
+		lineageTag: da90fee8-57c0-43a5-8522-666a5b215f67
+
+	measure 'Resolved loans (State)' = SUM(v_kpi_by_state[resolved_loans])
+		formatString: #,0
+		lineageTag: fb39a723-f3bf-4990-aa90-7d0f1b7c6296
+
+	measure 'Charged-off loans (State)' = SUM(v_kpi_by_state[total_chgoff])
+		formatString: #,0
+		lineageTag: a749fac4-a89f-435f-a90c-d45ede3669c0
+
+	measure 'Charge-off rate (State)' = DIVIDE(100 * SUM(v_kpi_by_state[total_chgoff]), SUM(v_kpi_by_state[resolved_loans]))
+		formatString: 0.00"%"
+		lineageTag: f534fd10-4f7a-4ea6-83aa-9104243c96f8
+
+	measure 'Charge-off rate with n (State)' = DIVIDE(100 * SUM(v_kpi_by_state[total_chgoff]), SUM(v_kpi_by_state[resolved_loans]))
+		lineageTag: 49f03579-1ccd-4397-ae0e-11072c8803e1
+
+	measure 'Approved amount (State)' = SUM(v_kpi_by_state[total_approved_amount])
+		formatString: \$#,0,,,.0"bn"
+		lineageTag: 8b9ec82a-cc47-4ef8-a2e7-94504c7280c4
+
+	measure 'Approved share (State)' = DIVIDE(100 * SUM(v_kpi_by_state[total_approved_amount]), CALCULATE(SUM(v_kpi_by_state[total_approved_amount]), ALL(v_kpi_by_state)))
+		formatString: 0.00"%"
+		lineageTag: e08c16ad-11c9-4ff9-b1d3-7291484da9fb
+
+	column project_state
+		dataType: string
+		lineageTag: 3b768318-c2d2-4b49-aec0-d18fb63b4689
+		summarizeBy: none
+		sourceColumn: project_state
+
+	column total_approved_amount
+		dataType: double
+		lineageTag: 4eab1b0a-1f4e-445c-ade3-eb16fb7df9c8
+		summarizeBy: none
+		sourceColumn: total_approved_amount
+
+	column approved_amount_share_pct
+		dataType: double
+		lineageTag: 5be2720d-2f39-4a2c-b747-20c72d836a62
+		summarizeBy: none
+		sourceColumn: approved_amount_share_pct
+
+	column total_loans
+		dataType: int64
+		lineageTag: ef4e14f4-d3b6-4253-9340-789590412616
+		summarizeBy: none
+		sourceColumn: total_loans
+
+	column resolved_loans
+		dataType: int64
+		lineageTag: c43de2ba-ffd3-4420-8855-45ed74c88866
+		summarizeBy: none
+		sourceColumn: resolved_loans
+
+	column total_chgoff
+		dataType: int64
+		lineageTag: ed1eee77-1cb4-495d-ac0d-a7fce6e4bfe4
+		summarizeBy: none
+		sourceColumn: total_chgoff
+
+	column charge_off_rate_count_pct
+		dataType: double
+		lineageTag: 77d25ed5-9f02-4c15-bc7a-c065b2aae8dd
+		summarizeBy: none
+		sourceColumn: charge_off_rate_count_pct
+
+	partition v_kpi_by_state = m
+		mode: import
+		source =
+				let
+					Source = PostgreSQL.Database("localhost", "task_i_bi"),
+					View = Source{[Schema="analytics", Item="v_kpi_by_state"]}[Data]
+				in
+					View
+

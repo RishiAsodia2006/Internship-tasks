@@ -1,0 +1,61 @@
+table v_kpi_by_business_type
+	lineageTag: f292a664-2da4-47eb-8d6b-77833997b590
+
+	measure 'Total loans (Type)' = SUM(v_kpi_by_business_type[total_loans])
+		formatString: #,0
+		lineageTag: 695f53a6-8863-48b7-94df-b69faaa87392
+
+	measure 'Resolved loans (Type)' = SUM(v_kpi_by_business_type[resolved_loans])
+		formatString: #,0
+		lineageTag: 6cfc6962-8354-40cf-9e2e-00127d903fe4
+
+	measure 'Charged-off loans (Type)' = SUM(v_kpi_by_business_type[total_chgoff])
+		formatString: #,0
+		lineageTag: d5fa4348-2a75-43a7-85f6-edfa6bacd7fc
+
+	measure 'Charge-off rate (Type)' = DIVIDE(100 * SUM(v_kpi_by_business_type[total_chgoff]), SUM(v_kpi_by_business_type[resolved_loans]))
+		formatString: 0.00"%"
+		lineageTag: 7b276f39-1b45-4bea-8ef4-44c340b163d1
+
+	measure 'Charge-off rate with n (Type)' = DIVIDE(100 * SUM(v_kpi_by_business_type[total_chgoff]), SUM(v_kpi_by_business_type[resolved_loans]))
+		lineageTag: 611fab53-d401-4dd0-bf66-93e1db21c3c0
+
+	column business_type
+		dataType: string
+		lineageTag: cb986016-5c8d-4a04-992d-02a9692165b7
+		summarizeBy: none
+		sourceColumn: business_type
+
+	column total_loans
+		dataType: int64
+		lineageTag: 2bd7b8ea-d905-4f0a-81e2-0456a42d183e
+		summarizeBy: none
+		sourceColumn: total_loans
+
+	column resolved_loans
+		dataType: int64
+		lineageTag: d57a3a9c-8b85-4097-9ec6-7ba2ba1cdd3d
+		summarizeBy: none
+		sourceColumn: resolved_loans
+
+	column total_chgoff
+		dataType: int64
+		lineageTag: e77f09ff-1a3e-4c6a-8fcb-f103b620d3ef
+		summarizeBy: none
+		sourceColumn: total_chgoff
+
+	column charge_off_rate_count_pct
+		dataType: double
+		lineageTag: f10b8f0d-156e-4a5f-a548-54715dc89b6b
+		summarizeBy: none
+		sourceColumn: charge_off_rate_count_pct
+
+	partition v_kpi_by_business_type = m
+		mode: import
+		source =
+				let
+					Source = PostgreSQL.Database("localhost", "task_i_bi"),
+					View = Source{[Schema="analytics", Item="v_kpi_by_business_type"]}[Data]
+				in
+					View
+

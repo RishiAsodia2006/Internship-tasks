@@ -1,0 +1,61 @@
+table v_kpi_by_business_age
+	lineageTag: d8068607-17fe-4368-aa50-177cfbb34d4a
+
+	measure 'Total loans (Age)' = SUM(v_kpi_by_business_age[total_loans])
+		formatString: #,0
+		lineageTag: 6092e856-f263-4c23-b0de-62e32e4bcfbc
+
+	measure 'Resolved loans (Age)' = SUM(v_kpi_by_business_age[resolved_loans])
+		formatString: #,0
+		lineageTag: 476c609f-6860-4a40-84da-237c8cced59c
+
+	measure 'Charged-off loans (Age)' = SUM(v_kpi_by_business_age[total_chgoff])
+		formatString: #,0
+		lineageTag: 014887a8-b906-4c45-b1a2-92255ed4912a
+
+	measure 'Charge-off rate (Age)' = DIVIDE(100 * SUM(v_kpi_by_business_age[total_chgoff]), SUM(v_kpi_by_business_age[resolved_loans]))
+		formatString: 0.00"%"
+		lineageTag: 2ad26879-1832-4526-bd08-a851a1d6a2ef
+
+	measure 'Charge-off rate with n (Age)' = DIVIDE(100 * SUM(v_kpi_by_business_age[total_chgoff]), SUM(v_kpi_by_business_age[resolved_loans]))
+		lineageTag: bb3df0f0-9e43-40f9-bcd0-599be6b7832e
+
+	column business_age
+		dataType: string
+		lineageTag: 8712b570-081e-403d-aa55-cc28af5187eb
+		summarizeBy: none
+		sourceColumn: business_age
+
+	column total_loans
+		dataType: int64
+		lineageTag: a880d316-b341-43c3-ba1c-c3c0bd16ad4c
+		summarizeBy: none
+		sourceColumn: total_loans
+
+	column resolved_loans
+		dataType: int64
+		lineageTag: 3f9c7205-49dc-439a-9949-2e81c67b1c19
+		summarizeBy: none
+		sourceColumn: resolved_loans
+
+	column total_chgoff
+		dataType: int64
+		lineageTag: 46bb2de8-d2c9-4df4-a4bd-06f9a90c9648
+		summarizeBy: none
+		sourceColumn: total_chgoff
+
+	column charge_off_rate_count_pct
+		dataType: double
+		lineageTag: e2b0bc5e-bc28-4407-9771-25b4f35c2c0b
+		summarizeBy: none
+		sourceColumn: charge_off_rate_count_pct
+
+	partition v_kpi_by_business_age = m
+		mode: import
+		source =
+				let
+					Source = PostgreSQL.Database("localhost", "task_i_bi"),
+					View = Source{[Schema="analytics", Item="v_kpi_by_business_age"]}[Data]
+				in
+					View
+

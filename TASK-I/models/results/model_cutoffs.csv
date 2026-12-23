@@ -1,0 +1,290 @@
+cutoff,term_band,actual,predicted,loans
+0.05,120 months or more,Paid in full,Not flagged,7048
+0.05,120 months or more,Paid in full,Flagged,33502
+0.05,120 months or more,Charged off,Not flagged,53
+0.05,120 months or more,Charged off,Flagged,532
+0.05,36-59 months,Paid in full,Flagged,2275
+0.05,36-59 months,Charged off,Flagged,1602
+0.05,60-119 months,Paid in full,Not flagged,1
+0.05,60-119 months,Paid in full,Flagged,23480
+0.05,60-119 months,Charged off,Flagged,4100
+0.05,Under 36 months,Paid in full,Flagged,1429
+0.05,Under 36 months,Charged off,Flagged,1323
+0.1,120 months or more,Paid in full,Not flagged,8619
+0.1,120 months or more,Paid in full,Flagged,31931
+0.1,120 months or more,Charged off,Not flagged,91
+0.1,120 months or more,Charged off,Flagged,494
+0.1,36-59 months,Paid in full,Flagged,2275
+0.1,36-59 months,Charged off,Flagged,1602
+0.1,60-119 months,Paid in full,Not flagged,57
+0.1,60-119 months,Paid in full,Flagged,23424
+0.1,60-119 months,Charged off,Not flagged,2
+0.1,60-119 months,Charged off,Flagged,4098
+0.1,Under 36 months,Paid in full,Flagged,1429
+0.1,Under 36 months,Charged off,Flagged,1323
+0.15,120 months or more,Paid in full,Not flagged,10191
+0.15,120 months or more,Paid in full,Flagged,30359
+0.15,120 months or more,Charged off,Not flagged,111
+0.15,120 months or more,Charged off,Flagged,474
+0.15,36-59 months,Paid in full,Not flagged,3
+0.15,36-59 months,Paid in full,Flagged,2272
+0.15,36-59 months,Charged off,Not flagged,1
+0.15,36-59 months,Charged off,Flagged,1601
+0.15,60-119 months,Paid in full,Not flagged,551
+0.15,60-119 months,Paid in full,Flagged,22930
+0.15,60-119 months,Charged off,Not flagged,9
+0.15,60-119 months,Charged off,Flagged,4091
+0.15,Under 36 months,Paid in full,Flagged,1429
+0.15,Under 36 months,Charged off,Flagged,1323
+0.2,120 months or more,Paid in full,Not flagged,13346
+0.2,120 months or more,Paid in full,Flagged,27204
+0.2,120 months or more,Charged off,Not flagged,148
+0.2,120 months or more,Charged off,Flagged,437
+0.2,36-59 months,Paid in full,Not flagged,20
+0.2,36-59 months,Paid in full,Flagged,2255
+0.2,36-59 months,Charged off,Not flagged,1
+0.2,36-59 months,Charged off,Flagged,1601
+0.2,60-119 months,Paid in full,Not flagged,1861
+0.2,60-119 months,Paid in full,Flagged,21620
+0.2,60-119 months,Charged off,Not flagged,23
+0.2,60-119 months,Charged off,Flagged,4077
+0.2,Under 36 months,Paid in full,Flagged,1429
+0.2,Under 36 months,Charged off,Flagged,1323
+0.25,120 months or more,Paid in full,Not flagged,16593
+0.25,120 months or more,Paid in full,Flagged,23957
+0.25,120 months or more,Charged off,Not flagged,181
+0.25,120 months or more,Charged off,Flagged,404
+0.25,36-59 months,Paid in full,Not flagged,90
+0.25,36-59 months,Paid in full,Flagged,2185
+0.25,36-59 months,Charged off,Not flagged,2
+0.25,36-59 months,Charged off,Flagged,1600
+0.25,60-119 months,Paid in full,Not flagged,3563
+0.25,60-119 months,Paid in full,Flagged,19918
+0.25,60-119 months,Charged off,Not flagged,56
+0.25,60-119 months,Charged off,Flagged,4044
+0.25,Under 36 months,Paid in full,Flagged,1429
+0.25,Under 36 months,Charged off,Not flagged,1
+0.25,Under 36 months,Charged off,Flagged,1322
+0.3,120 months or more,Paid in full,Not flagged,18546
+0.3,120 months or more,Paid in full,Flagged,22004
+0.3,120 months or more,Charged off,Not flagged,221
+0.3,120 months or more,Charged off,Flagged,364
+0.3,36-59 months,Paid in full,Not flagged,202
+0.3,36-59 months,Paid in full,Flagged,2073
+0.3,36-59 months,Charged off,Not flagged,11
+0.3,36-59 months,Charged off,Flagged,1591
+0.3,60-119 months,Paid in full,Not flagged,5993
+0.3,60-119 months,Paid in full,Flagged,17488
+0.3,60-119 months,Charged off,Not flagged,115
+0.3,60-119 months,Charged off,Flagged,3985
+0.3,Under 36 months,Paid in full,Flagged,1429
+0.3,Under 36 months,Charged off,Not flagged,1
+0.3,Under 36 months,Charged off,Flagged,1322
+0.35,120 months or more,Paid in full,Not flagged,20471
+0.35,120 months or more,Paid in full,Flagged,20079
+0.35,120 months or more,Charged off,Not flagged,264
+0.35,120 months or more,Charged off,Flagged,321
+0.35,36-59 months,Paid in full,Not flagged,399
+0.35,36-59 months,Paid in full,Flagged,1876
+0.35,36-59 months,Charged off,Not flagged,18
+0.35,36-59 months,Charged off,Flagged,1584
+0.35,60-119 months,Paid in full,Not flagged,8745
+0.35,60-119 months,Paid in full,Flagged,14736
+0.35,60-119 months,Charged off,Not flagged,170
+0.35,60-119 months,Charged off,Flagged,3930
+0.35,Under 36 months,Paid in full,Not flagged,5
+0.35,Under 36 months,Paid in full,Flagged,1424
+0.35,Under 36 months,Charged off,Not flagged,1
+0.35,Under 36 months,Charged off,Flagged,1322
+0.4,120 months or more,Paid in full,Not flagged,22489
+0.4,120 months or more,Paid in full,Flagged,18061
+0.4,120 months or more,Charged off,Not flagged,302
+0.4,120 months or more,Charged off,Flagged,283
+0.4,36-59 months,Paid in full,Not flagged,602
+0.4,36-59 months,Paid in full,Flagged,1673
+0.4,36-59 months,Charged off,Not flagged,36
+0.4,36-59 months,Charged off,Flagged,1566
+0.4,60-119 months,Paid in full,Not flagged,10693
+0.4,60-119 months,Paid in full,Flagged,12788
+0.4,60-119 months,Charged off,Not flagged,256
+0.4,60-119 months,Charged off,Flagged,3844
+0.4,Under 36 months,Paid in full,Not flagged,22
+0.4,Under 36 months,Paid in full,Flagged,1407
+0.4,Under 36 months,Charged off,Not flagged,7
+0.4,Under 36 months,Charged off,Flagged,1316
+0.45,120 months or more,Paid in full,Not flagged,25024
+0.45,120 months or more,Paid in full,Flagged,15526
+0.45,120 months or more,Charged off,Not flagged,357
+0.45,120 months or more,Charged off,Flagged,228
+0.45,36-59 months,Paid in full,Not flagged,797
+0.45,36-59 months,Paid in full,Flagged,1478
+0.45,36-59 months,Charged off,Not flagged,64
+0.45,36-59 months,Charged off,Flagged,1538
+0.45,60-119 months,Paid in full,Not flagged,12389
+0.45,60-119 months,Paid in full,Flagged,11092
+0.45,60-119 months,Charged off,Not flagged,373
+0.45,60-119 months,Charged off,Flagged,3727
+0.45,Under 36 months,Paid in full,Not flagged,55
+0.45,Under 36 months,Paid in full,Flagged,1374
+0.45,Under 36 months,Charged off,Not flagged,19
+0.45,Under 36 months,Charged off,Flagged,1304
+0.5,120 months or more,Paid in full,Not flagged,27718
+0.5,120 months or more,Paid in full,Flagged,12832
+0.5,120 months or more,Charged off,Not flagged,428
+0.5,120 months or more,Charged off,Flagged,157
+0.5,36-59 months,Paid in full,Not flagged,920
+0.5,36-59 months,Paid in full,Flagged,1355
+0.5,36-59 months,Charged off,Not flagged,99
+0.5,36-59 months,Charged off,Flagged,1503
+0.5,60-119 months,Paid in full,Not flagged,14107
+0.5,60-119 months,Paid in full,Flagged,9374
+0.5,60-119 months,Charged off,Not flagged,508
+0.5,60-119 months,Charged off,Flagged,3592
+0.5,Under 36 months,Paid in full,Not flagged,107
+0.5,Under 36 months,Paid in full,Flagged,1322
+0.5,Under 36 months,Charged off,Not flagged,44
+0.5,Under 36 months,Charged off,Flagged,1279
+0.55,120 months or more,Paid in full,Not flagged,30593
+0.55,120 months or more,Paid in full,Flagged,9957
+0.55,120 months or more,Charged off,Not flagged,475
+0.55,120 months or more,Charged off,Flagged,110
+0.55,36-59 months,Paid in full,Not flagged,1072
+0.55,36-59 months,Paid in full,Flagged,1203
+0.55,36-59 months,Charged off,Not flagged,150
+0.55,36-59 months,Charged off,Flagged,1452
+0.55,60-119 months,Paid in full,Not flagged,15895
+0.55,60-119 months,Paid in full,Flagged,7586
+0.55,60-119 months,Charged off,Not flagged,703
+0.55,60-119 months,Charged off,Flagged,3397
+0.55,Under 36 months,Paid in full,Not flagged,167
+0.55,Under 36 months,Paid in full,Flagged,1262
+0.55,Under 36 months,Charged off,Not flagged,85
+0.55,Under 36 months,Charged off,Flagged,1238
+0.6,120 months or more,Paid in full,Not flagged,33941
+0.6,120 months or more,Paid in full,Flagged,6609
+0.6,120 months or more,Charged off,Not flagged,511
+0.6,120 months or more,Charged off,Flagged,74
+0.6,36-59 months,Paid in full,Not flagged,1240
+0.6,36-59 months,Paid in full,Flagged,1035
+0.6,36-59 months,Charged off,Not flagged,226
+0.6,36-59 months,Charged off,Flagged,1376
+0.6,60-119 months,Paid in full,Not flagged,17619
+0.6,60-119 months,Paid in full,Flagged,5862
+0.6,60-119 months,Charged off,Not flagged,976
+0.6,60-119 months,Charged off,Flagged,3124
+0.6,Under 36 months,Paid in full,Not flagged,231
+0.6,Under 36 months,Paid in full,Flagged,1198
+0.6,Under 36 months,Charged off,Not flagged,157
+0.6,Under 36 months,Charged off,Flagged,1166
+0.65,120 months or more,Paid in full,Not flagged,37043
+0.65,120 months or more,Paid in full,Flagged,3507
+0.65,120 months or more,Charged off,Not flagged,549
+0.65,120 months or more,Charged off,Flagged,36
+0.65,36-59 months,Paid in full,Not flagged,1429
+0.65,36-59 months,Paid in full,Flagged,846
+0.65,36-59 months,Charged off,Not flagged,318
+0.65,36-59 months,Charged off,Flagged,1284
+0.65,60-119 months,Paid in full,Not flagged,19420
+0.65,60-119 months,Paid in full,Flagged,4061
+0.65,60-119 months,Charged off,Not flagged,1353
+0.65,60-119 months,Charged off,Flagged,2747
+0.65,Under 36 months,Paid in full,Not flagged,337
+0.65,Under 36 months,Paid in full,Flagged,1092
+0.65,Under 36 months,Charged off,Not flagged,242
+0.65,Under 36 months,Charged off,Flagged,1081
+0.7,120 months or more,Paid in full,Not flagged,38765
+0.7,120 months or more,Paid in full,Flagged,1785
+0.7,120 months or more,Charged off,Not flagged,565
+0.7,120 months or more,Charged off,Flagged,20
+0.7,36-59 months,Paid in full,Not flagged,1624
+0.7,36-59 months,Paid in full,Flagged,651
+0.7,36-59 months,Charged off,Not flagged,419
+0.7,36-59 months,Charged off,Flagged,1183
+0.7,60-119 months,Paid in full,Not flagged,20915
+0.7,60-119 months,Paid in full,Flagged,2566
+0.7,60-119 months,Charged off,Not flagged,1872
+0.7,60-119 months,Charged off,Flagged,2228
+0.7,Under 36 months,Paid in full,Not flagged,463
+0.7,Under 36 months,Paid in full,Flagged,966
+0.7,Under 36 months,Charged off,Not flagged,344
+0.7,Under 36 months,Charged off,Flagged,979
+0.75,120 months or more,Paid in full,Not flagged,39390
+0.75,120 months or more,Paid in full,Flagged,1160
+0.75,120 months or more,Charged off,Not flagged,571
+0.75,120 months or more,Charged off,Flagged,14
+0.75,36-59 months,Paid in full,Not flagged,1758
+0.75,36-59 months,Paid in full,Flagged,517
+0.75,36-59 months,Charged off,Not flagged,539
+0.75,36-59 months,Charged off,Flagged,1063
+0.75,60-119 months,Paid in full,Not flagged,21945
+0.75,60-119 months,Paid in full,Flagged,1536
+0.75,60-119 months,Charged off,Not flagged,2484
+0.75,60-119 months,Charged off,Flagged,1616
+0.75,Under 36 months,Paid in full,Not flagged,591
+0.75,Under 36 months,Paid in full,Flagged,838
+0.75,Under 36 months,Charged off,Not flagged,430
+0.75,Under 36 months,Charged off,Flagged,893
+0.8,120 months or more,Paid in full,Not flagged,39759
+0.8,120 months or more,Paid in full,Flagged,791
+0.8,120 months or more,Charged off,Not flagged,579
+0.8,120 months or more,Charged off,Flagged,6
+0.8,36-59 months,Paid in full,Not flagged,1891
+0.8,36-59 months,Paid in full,Flagged,384
+0.8,36-59 months,Charged off,Not flagged,733
+0.8,36-59 months,Charged off,Flagged,869
+0.8,60-119 months,Paid in full,Not flagged,22727
+0.8,60-119 months,Paid in full,Flagged,754
+0.8,60-119 months,Charged off,Not flagged,3103
+0.8,60-119 months,Charged off,Flagged,997
+0.8,Under 36 months,Paid in full,Not flagged,714
+0.8,Under 36 months,Paid in full,Flagged,715
+0.8,Under 36 months,Charged off,Not flagged,598
+0.8,Under 36 months,Charged off,Flagged,725
+0.85,120 months or more,Paid in full,Not flagged,40008
+0.85,120 months or more,Paid in full,Flagged,542
+0.85,120 months or more,Charged off,Not flagged,583
+0.85,120 months or more,Charged off,Flagged,2
+0.85,36-59 months,Paid in full,Not flagged,2032
+0.85,36-59 months,Paid in full,Flagged,243
+0.85,36-59 months,Charged off,Not flagged,1011
+0.85,36-59 months,Charged off,Flagged,591
+0.85,60-119 months,Paid in full,Not flagged,23186
+0.85,60-119 months,Paid in full,Flagged,295
+0.85,60-119 months,Charged off,Not flagged,3663
+0.85,60-119 months,Charged off,Flagged,437
+0.85,Under 36 months,Paid in full,Not flagged,835
+0.85,Under 36 months,Paid in full,Flagged,594
+0.85,Under 36 months,Charged off,Not flagged,819
+0.85,Under 36 months,Charged off,Flagged,504
+0.9,120 months or more,Paid in full,Not flagged,40213
+0.9,120 months or more,Paid in full,Flagged,337
+0.9,120 months or more,Charged off,Not flagged,584
+0.9,120 months or more,Charged off,Flagged,1
+0.9,36-59 months,Paid in full,Not flagged,2185
+0.9,36-59 months,Paid in full,Flagged,90
+0.9,36-59 months,Charged off,Not flagged,1403
+0.9,36-59 months,Charged off,Flagged,199
+0.9,60-119 months,Paid in full,Not flagged,23393
+0.9,60-119 months,Paid in full,Flagged,88
+0.9,60-119 months,Charged off,Not flagged,4010
+0.9,60-119 months,Charged off,Flagged,90
+0.9,Under 36 months,Paid in full,Not flagged,977
+0.9,Under 36 months,Paid in full,Flagged,452
+0.9,Under 36 months,Charged off,Not flagged,1061
+0.9,Under 36 months,Charged off,Flagged,262
+0.95,120 months or more,Paid in full,Not flagged,40402
+0.95,120 months or more,Paid in full,Flagged,148
+0.95,120 months or more,Charged off,Not flagged,584
+0.95,120 months or more,Charged off,Flagged,1
+0.95,36-59 months,Paid in full,Not flagged,2265
+0.95,36-59 months,Paid in full,Flagged,10
+0.95,36-59 months,Charged off,Not flagged,1591
+0.95,36-59 months,Charged off,Flagged,11
+0.95,60-119 months,Paid in full,Not flagged,23454
+0.95,60-119 months,Paid in full,Flagged,27
+0.95,60-119 months,Charged off,Not flagged,4077
+0.95,60-119 months,Charged off,Flagged,23
+0.95,Under 36 months,Paid in full,Not flagged,1222
+0.95,Under 36 months,Paid in full,Flagged,207
+0.95,Under 36 months,Charged off,Not flagged,1289
+0.95,Under 36 months,Charged off,Flagged,34

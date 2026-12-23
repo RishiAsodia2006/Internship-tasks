@@ -1,0 +1,97 @@
+table v_kpi_by_industry
+	lineageTag: 70ef2eac-a3e6-45d5-bbb5-ddd3a6086cf7
+
+	measure 'Total loans (Industry)' = SUM(v_kpi_by_industry[total_loans])
+		formatString: #,0
+		lineageTag: e09913af-fc05-41e1-9776-fa33dc7575e3
+
+	measure 'Resolved loans (Industry)' = SUM(v_kpi_by_industry[resolved_loans])
+		formatString: #,0
+		lineageTag: f111f539-f093-49d6-92c1-35530dfa9aa5
+
+	measure 'Charged-off loans (Industry)' = SUM(v_kpi_by_industry[total_chgoff])
+		formatString: #,0
+		lineageTag: b962a69d-0173-4fec-a88c-815ec5aa41dd
+
+	measure 'Charge-off rate (Industry)' = DIVIDE(100 * SUM(v_kpi_by_industry[total_chgoff]), SUM(v_kpi_by_industry[resolved_loans]))
+		formatString: 0.00"%"
+		lineageTag: 559503b0-2600-46f9-bd92-d164cd4da5e9
+
+	measure 'Charge-off rate with n (Industry)' = DIVIDE(100 * SUM(v_kpi_by_industry[total_chgoff]), SUM(v_kpi_by_industry[resolved_loans]))
+		lineageTag: af0544a9-4372-4a68-b8a9-6ed2a4ec7ce4
+
+	measure 'Approved amount (Industry)' = SUM(v_kpi_by_industry[total_approved_amount])
+		formatString: \$#,0,,.0"M"
+		lineageTag: 820a0e79-33ed-4bfe-bac0-775dd046d2b1
+
+	measure 'Approved amount bn (Industry)' = SUM(v_kpi_by_industry[total_approved_amount])
+		formatString: \$#,0,,,.0"bn"
+		lineageTag: 1af3fe26-a3cc-4fd6-9c69-afc857f5db4d
+
+	measure 'Approved share (Industry)' = DIVIDE(100 * SUM(v_kpi_by_industry[total_approved_amount]), CALCULATE(SUM(v_kpi_by_industry[total_approved_amount]), ALL(v_kpi_by_industry)))
+		formatString: 0.00"%"
+		lineageTag: 6ae76a33-10ab-4a44-b27c-672234a9198a
+
+	column naics_2digit
+		dataType: string
+		lineageTag: 82bd9f54-dfd4-4320-980d-dc09a10570b5
+		summarizeBy: none
+		sourceColumn: naics_2digit
+
+	column naics_code
+		dataType: string
+		lineageTag: d75cf231-c71f-4396-b652-6064a9ec2567
+		summarizeBy: none
+		sourceColumn: naics_code
+
+	column naics_description
+		dataType: string
+		lineageTag: 15a9e381-1e05-4e70-9e3a-3699ac6f849c
+		summarizeBy: none
+		sourceColumn: naics_description
+
+	column total_approved_amount
+		dataType: double
+		lineageTag: 5eda0141-c38e-4671-9372-71b5c042df26
+		summarizeBy: none
+		sourceColumn: total_approved_amount
+
+	column approved_amount_share_pct
+		dataType: double
+		lineageTag: 430a33a1-6a7c-4f57-afc8-b1e164af7130
+		summarizeBy: none
+		sourceColumn: approved_amount_share_pct
+
+	column total_loans
+		dataType: int64
+		lineageTag: f780173e-143e-4a91-9c91-63b138e1e884
+		summarizeBy: none
+		sourceColumn: total_loans
+
+	column resolved_loans
+		dataType: int64
+		lineageTag: a5cc82cd-b385-4c32-96a0-228136e5a21d
+		summarizeBy: none
+		sourceColumn: resolved_loans
+
+	column total_chgoff
+		dataType: int64
+		lineageTag: a0b616a9-c1e0-4e27-9fdf-fb37e350382e
+		summarizeBy: none
+		sourceColumn: total_chgoff
+
+	column charge_off_rate_count_pct
+		dataType: double
+		lineageTag: 6080a0ff-6782-4678-8fce-9e0f65e6266c
+		summarizeBy: none
+		sourceColumn: charge_off_rate_count_pct
+
+	partition v_kpi_by_industry = m
+		mode: import
+		source =
+				let
+					Source = PostgreSQL.Database("localhost", "task_i_bi"),
+					View = Source{[Schema="analytics", Item="v_kpi_by_industry"]}[Data]
+				in
+					View
+

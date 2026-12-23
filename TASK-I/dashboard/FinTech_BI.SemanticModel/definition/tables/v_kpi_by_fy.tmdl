@@ -1,0 +1,99 @@
+table v_kpi_by_fy
+	lineageTag: fb204b71-1345-4aea-83c3-427c150177bb
+
+	measure 'Total loans (FY)' = SUM(v_kpi_by_fy[total_loans])
+		formatString: #,0
+		lineageTag: 9941a247-d14e-41bb-947a-f99b95ddc4d2
+
+	measure 'Resolved loans (FY)' = SUM(v_kpi_by_fy[resolved_loans])
+		formatString: #,0
+		lineageTag: 5aca6d88-7304-4356-8774-969ed530b161
+
+	measure 'Charged-off loans (FY)' = SUM(v_kpi_by_fy[total_chgoff])
+		formatString: #,0
+		lineageTag: 4220051d-8d01-4897-a450-8b9c58db72b9
+
+	measure 'Charge-off rate (FY)' = DIVIDE(100 * SUM(v_kpi_by_fy[total_chgoff]), SUM(v_kpi_by_fy[resolved_loans]))
+		formatString: 0.00"%"
+		lineageTag: dd3d780b-1563-4516-9b8f-90790d143d56
+
+	measure 'Charge-off rate with n (FY)' = DIVIDE(100 * SUM(v_kpi_by_fy[total_chgoff]), SUM(v_kpi_by_fy[resolved_loans]))
+		lineageTag: 30981a49-a310-4111-b1fd-9586727b32d0
+
+	measure 'Approved amount (FY)' = SUM(v_kpi_by_fy[total_approved_amount])
+		formatString: \$#,0,,,.0"bn"
+		lineageTag: 84f6a9e2-7089-4979-a9d9-4ae69534f1b8
+
+	measure 'Paid-in-full loans (FY)' = SUM(v_kpi_by_fy[total_pif])
+		formatString: #,0
+		lineageTag: db45c440-376d-435b-afa7-2edac676d9ff
+
+	measure 'Resolved share (FY)' = DIVIDE(100 * SUM(v_kpi_by_fy[resolved_loans]), SUM(v_kpi_by_fy[total_loans]))
+		formatString: 0.00"%"
+		lineageTag: 2b65c8e8-6f2a-4292-9d7a-b26ca739a61a
+
+	column approval_fy
+		dataType: int64
+		lineageTag: 6bb4501c-d6ca-4c5f-9415-2d8462adffc2
+		summarizeBy: none
+		sourceColumn: approval_fy
+
+	column fy_label
+		dataType: string
+		lineageTag: 58cfbd31-fe46-448c-aad9-be086325eb96
+		summarizeBy: none
+		sourceColumn: fy_label
+		sortByColumn: approval_fy
+
+	column total_loans
+		dataType: int64
+		lineageTag: 4135dc02-9f00-4c9a-b45d-ab987b02b5e2
+		summarizeBy: none
+		sourceColumn: total_loans
+
+	column total_approved_amount
+		dataType: double
+		lineageTag: f7e100f9-15d2-4969-85be-2401ecf5e351
+		summarizeBy: none
+		sourceColumn: total_approved_amount
+
+	column total_pif
+		dataType: int64
+		lineageTag: e9b469bd-cbe8-4b08-be83-e31e74b9ca9e
+		summarizeBy: none
+		sourceColumn: total_pif
+
+	column total_chgoff
+		dataType: int64
+		lineageTag: d1a4ce11-1696-445c-a05e-7ef322060665
+		summarizeBy: none
+		sourceColumn: total_chgoff
+
+	column resolved_loans
+		dataType: int64
+		lineageTag: 602cfd98-28c6-4d30-a548-a091579e209a
+		summarizeBy: none
+		sourceColumn: resolved_loans
+
+	column charge_off_rate_count_pct
+		dataType: double
+		lineageTag: 641eb617-4f6c-4b02-86d6-37b882ddc4ea
+		summarizeBy: none
+		sourceColumn: charge_off_rate_count_pct
+
+	column resolved_share_pct
+		dataType: double
+		lineageTag: ea5ab40d-4b74-44c2-b2c6-46c805be9bd2
+		summarizeBy: none
+		sourceColumn: resolved_share_pct
+
+	partition v_kpi_by_fy = m
+		mode: import
+		source =
+				let
+					Source = PostgreSQL.Database("localhost", "task_i_bi"),
+					View = Source{[Schema="analytics", Item="v_kpi_by_fy"]}[Data],
+					Labelled = Table.AddColumn(View, "fy_label", each Text.From([approval_fy]) & (if [approval_fy] = 2026 then "*" else ""), type text)
+				in
+					Labelled
+
