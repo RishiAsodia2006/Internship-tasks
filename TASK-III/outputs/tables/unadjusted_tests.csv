@@ -1,0 +1,8 @@
+data,outcome,test,statistic,df,p_value
+person-level,mean_meddol,Kruskal-Wallis,219.94606371416302,5,1.5258866341806353e-45
+person-level,any_spend_share,Kruskal-Wallis,317.72629691269776,5,1.5438459056193883e-66
+person-level,mean_mdvis,Kruskal-Wallis,304.2579988785297,5,1.2166674909787523e-63
+person-level,mean_notmdvis,Kruskal-Wallis,151.94899635981452,5,5.135776835176875e-31
+person-level,mean_totadm,Kruskal-Wallis,20.424488339821675,5,0.0010400190300417873
+row-level,meddol,Kruskal-Wallis,734.5648664683584,5,1.647792235568581e-156
+row-level,binexp (any spending),Chi-square,649.6115182629904,5,3.8410909189181705e-138

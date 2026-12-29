@@ -1,0 +1,2 @@
+model,AUC,accuracy,mean_pred_proba,observed_any_share
+Logistic any spending,0.7280588821827843,0.7837705319931356,0.7770101340982837,0.7818092669772003
