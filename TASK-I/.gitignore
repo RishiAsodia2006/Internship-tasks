@@ -1,8 +1,7 @@
-data/raw/*.csv
-data/processed/*
-data/external/*
-.ipynb_checkpoints/
+/data/
+.venv/
+venv/
 __pycache__/
+*.pyc
+.ipynb_checkpoints/
 .env
-*.env
-sql/02_load.sql
